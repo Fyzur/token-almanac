@@ -94,6 +94,7 @@ Delete the `TokenAlmanac` folder (or the folder you unzipped) and the icon, remo
 | "Token Almanac needs Node.js" | Install it from [nodejs.org](https://nodejs.org), then start again |
 | "Another program is using port 4780" | Close the other program, or restart your computer |
 | "Nothing to count yet" | Use Claude Code, Gemini CLI or the websites first. The page fills in by itself |
+| "A different copy is still running", or you still see the old look | Close every black Token Almanac window, then start it again |
 | The dashboard says it has stopped | The black window was closed. Start it again |
 | Claude Code numbers look low | Claude Code can under-record new input and output in its own files ([details](https://github.com/anthropics/claude-code/issues/28197)) |
 | Something else | [Open a ticket](https://github.com/Fyzur/token-almanac/issues/new/choose) |

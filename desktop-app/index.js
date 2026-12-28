@@ -6,6 +6,7 @@ const { createServer } = require('./lib/server');
 const { Store } = require('./lib/store');
 const { Scanner } = require('./lib/scan');
 const { fillDemo } = require('./lib/demo');
+const { version } = require('./package.json');
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
@@ -46,13 +47,17 @@ server.on('error', (e) => {
   if (e.code !== 'EADDRINUSE') throw e;
   // Already running? Then just show it.
   http.get(`${url}/api/ping`, (r) => {
-    if (r.headers['x-token-almanac']) { console.log(`Already running: ${url}`); openBrowser(); }
+    const running = r.headers['x-token-almanac'];
+    if (running && running !== version) {
+      console.error('A different copy of Token Almanac is still running, so you would see that one instead.\nClose its window, then start this one again.');
+      process.exitCode = 1;
+    } else if (running) { console.log(`Already running: ${url}`); openBrowser(); }
     else { console.error(`Another program is using port ${PORT}. Close it and try again.`); process.exitCode = 1; }
     r.resume();
   }).on('error', () => { console.error(`Port ${PORT} is busy.`); process.exitCode = 1; });
 });
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Token Almanac is running: ${url}\nLeave this window open while you use it. Press Ctrl+C to stop.`);
+  console.log(`Token Almanac is running: ${url}\nLeave this window open while you use it. Press Ctrl+C to stop.\n\nMade by Fyzur Rahman\nhttps://fyzurrahman.com\nhttps://github.com/Fyzur`);
   openBrowser();
   if (scanner) setInterval(() => scanner.scan(), 5000).unref();
 });

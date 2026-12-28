@@ -90,9 +90,14 @@ th{background:var(--bar);color:#fff}th:first-child,td:first-child{text-align:lef
 .group button[aria-pressed=true]{background:var(--gold);border-color:var(--down)}
 .group button:focus-visible{outline-offset:-5px}
 .clock{margin-left:auto;padding:8px 14px;border:2px solid;border-color:var(--shade) var(--light) var(--light) var(--shade);font-size:15px;white-space:nowrap}
-.sig{margin-left:auto;font:500 17px/1.2 var(--px);color:var(--ink);text-underline-offset:3px;white-space:nowrap}.sig+.clock{margin-left:0}
-.made{margin-top:18px;padding-top:16px;border-top:1px dotted var(--shade);max-width:80ch}.made a{color:#1c2fb0;font-weight:700}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.btn{min-height:48px;padding:9px 22px;font:500 20px/1.3 var(--px);color:var(--ink);background:var(--case);border:3px solid;border-color:var(--up);text-decoration:none;cursor:pointer}
+.btn:active{border-color:var(--down)}
+.by{margin-right:auto;color:#ffe08a;font:500 17px/1.2 var(--px);text-underline-offset:3px;white-space:nowrap}
+.sig{margin-left:auto;font:500 17px/1.2 var(--px);white-space:nowrap}.sig a{color:var(--ink);text-underline-offset:3px}.sig+.clock{margin-left:0}
+.who{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:var(--gold)}.who .name{font:600 34px/1.1 var(--px);margin-bottom:6px}.who .go{margin:0}.who .btn.main{background:#fffbea}
 @media(max-width:980px){.sig{display:none}.sig+.clock{margin-left:auto}}
 @media(max-width:860px){.w6,.w4{grid-column:span 12}.group button{padding:6px 11px}.mid strong{font-size:clamp(28px,8vw,42px)}}
 @media(max-width:680px){body{padding-bottom:136px}.desk{gap:18px;margin-top:16px}.body{padding:20px}.gold{padding:18px 10px}.clock{display:none}.taskbar{flex-direction:column;align-items:stretch}.group button{flex:1;padding-inline:4px;font-size:17px}.files li{grid-template-columns:34px minmax(0,1fr)}.files li span{grid-column:2}#chart{height:230px}.dial text{font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.bar:has(.by){display:grid;grid-template-columns:1fr auto;gap:0 12px}.by{grid-row:2;font-size:15px;padding-bottom:4px}.bar:has(.by) .fold{grid-area:1/2/3/3}}

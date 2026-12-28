@@ -62,6 +62,6 @@ If Node.js is missing, it helps you get it. Run the same command again to update
 
 ## Made by
 
-**Fyzur Rahman**. More tools, guides and cheat sheets at [fyzurrahman.com](https://fyzurrahman.com).
+**Fyzur Rahman**: [fyzurrahman.com](https://fyzurrahman.com) and [GitHub](https://github.com/Fyzur). More tools, guides and cheat sheets on my website.
 
 Not affiliated with Anthropic or Google.

@@ -3,6 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { CHECKED } = require('./prices');
+const { version } = require('../package.json');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const FILES = { '/': ['index.html', 'text/html'], '/style.css': ['style.css', 'text/css'], '/app.js': ['app.js', 'text/javascript'], '/icon.svg': ['icon.svg', 'image/svg+xml'], '/fonts/pixel.woff2': ['fonts/pixel.woff2', 'font/woff2'], '/fonts/pixel-c.woff2': ['fonts/pixel-c.woff2', 'font/woff2'] };
@@ -26,7 +27,7 @@ function createServer({ store, scanner, demo, port }) {
   return http.createServer((req, res) => {
     const send = (code, type, body) => {
       res.writeHead(code, {
-        'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Token-Almanac': '1',
+        'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Token-Almanac': version,
         'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'same-origin',
       });

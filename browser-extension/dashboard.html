@@ -11,7 +11,7 @@
 <main class="desk">
   <p id="note" class="note" hidden></p>
   <section id="empty" class="win w12" hidden>
-    <div class="bar"><h1>Token Almanac</h1></div>
+    <div class="bar"><h1>Token Almanac</h1><a class="by" href="https://fyzurrahman.com" target="_blank" rel="noopener">by Fyzur Rahman</a></div>
     <div class="body hello">
       <h2>You're all set.</h2>
       <p>Chat with Claude or Gemini in this browser like you always do. This page fills in by itself.</p>
@@ -20,7 +20,7 @@
     </div>
   </section>
   <section class="win w6 stretch data" hidden>
-    <div class="bar"><h1>Token Almanac</h1><button class="fold"></button></div>
+    <div class="bar"><h1>Token Almanac</h1><a class="by" href="https://fyzurrahman.com" target="_blank" rel="noopener">by Fyzur Rahman</a><button class="fold"></button></div>
     <div class="body hello">
       <h2 id="finding"></h2>
       <p id="delta"></p>
@@ -64,8 +64,12 @@
       <p><b>Your messages stay yours.</b> Only the numbers are saved, only in this browser. Nothing is sent anywhere.</p>
       <div class="go"><button class="btn" id="erase">Erase my numbers</button><span id="erased" role="status"></span></div>
       <p class="small">Not affiliated with Anthropic or Google.</p>
-      <p class="made">Made by Fyzur Rahman. More tools, guides and cheat sheets at <a href="https://fyzurrahman.com" target="_blank" rel="noopener">fyzurrahman.com</a>.</p>
     </div>
+  </section>
+  <section class="win w12">
+    <div class="bar"><h2>Who made this</h2><button class="fold"></button></div>
+    <div class="body who"><div><p class="name">Fyzur Rahman</p><p>I build security tools and write guides and cheat sheets.</p></div>
+      <div class="go"><a class="btn main" href="https://fyzurrahman.com" target="_blank" rel="noopener">fyzurrahman.com</a><a class="btn" href="https://github.com/Fyzur" target="_blank" rel="noopener">GitHub: Fyzur</a></div></div>
   </section>
 </main>
 <div class="taskbar">
@@ -75,7 +79,7 @@
   <div class="group" id="who" role="group" aria-label="Show">
     <button data-v="all">Both</button><button data-v="claude">Claude</button><button data-v="gemini">Gemini</button>
   </div>
-  <a class="sig" href="https://fyzurrahman.com" target="_blank" rel="noopener">Made by Fyzur Rahman</a>
+  <span class="sig">Made by <a href="https://fyzurrahman.com" target="_blank" rel="noopener">Fyzur Rahman</a></span>
   <div class="clock" id="clock"></div>
 </div>
 <div id="tip" role="status" hidden></div>

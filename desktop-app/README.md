@@ -30,7 +30,7 @@ Your browser doesn't let a command add an extension, so to count website chats t
 
 You need Node.js 18 or newer, which is free. Get it from [nodejs.org](https://nodejs.org) and install it with the normal settings.
 
-First, on the [main page](https://github.com/Fyzur/token-almanac), press the green **Code** button, then **Download ZIP**, and unzip it.
+First, [**download the desktop version**](https://github.com/Fyzur/token-almanac/releases/latest/download/token-almanac-desktop.zip) and unzip it.
 
 **Windows**
 

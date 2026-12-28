@@ -6,7 +6,7 @@ Works in Chrome, Edge and Brave on Windows, Mac, Linux and Chromebook. It doesn'
 
 ## Add it to your browser
 
-1. Go to the [main page](https://github.com/Fyzur/token-almanac), press the green **Code** button, then **Download ZIP**.
+1. [**Download the browser version**](https://github.com/Fyzur/token-almanac/releases/latest/download/token-almanac-browser.zip).
 2. Unzip the file. On Windows, right-click it and choose **Extract All**. On a Mac, double-click it.
 3. Move the unzipped folder somewhere it can stay, such as Documents. If you delete it later, the extension stops working.
 4. Open your browser's extensions page by typing this in the address bar:
@@ -38,7 +38,7 @@ Everything on the dashboard, with made-up numbers:
 
 ## Update it
 
-1. Download the ZIP again and unzip it.
+1. [Download it again](https://github.com/Fyzur/token-almanac/releases/latest/download/token-almanac-browser.zip) and unzip it.
 2. Copy the new `browser-extension` folder over the old one, in the same place. That keeps your numbers.
 3. On the extensions page, press the round arrow on Token Almanac.
 4. Refresh your Claude and Gemini tabs.

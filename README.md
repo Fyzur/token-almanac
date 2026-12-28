@@ -34,7 +34,7 @@ You only need one of them.
 
 Takes about two minutes.
 
-1. Press the green **Code** button, then **Download ZIP**, and unzip it.
+1. [**Download the browser version**](https://github.com/Fyzur/token-almanac/releases/latest/download/token-almanac-browser.zip), and unzip it somewhere it can stay, such as Documents.
 2. Type `chrome://extensions` in the address bar and turn on **Developer mode**, at the top right. This is Chrome's normal way to add an extension that isn't from its store.
 3. Press **Load unpacked** and choose the `browser-extension` folder.
 4. Refresh any Claude or Gemini tab you already have open.
@@ -59,6 +59,8 @@ curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh
 ```
 
 If Node.js is missing, it helps you get it. Run the same command again to update.
+
+Rather not use a command? Download `token-almanac-desktop.zip` from the [latest release](https://github.com/Fyzur/token-almanac/releases/latest).
 
 [Full instructions, website chats and fixes](desktop-app)
 

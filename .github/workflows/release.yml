@@ -1,0 +1,52 @@
+name: Release
+# To release: update the version in all three files, add it to CHANGELOG.md, push to main,
+# then run this from the Actions tab. A push only builds the files, as a rehearsal.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/test.yml
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+    steps:
+      # Pinned to exact commits so these can't change underneath us.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Build the ZIPs, checksums and notes
+        id: build
+        run: bash .github/build-release.sh
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: release
+          path: out/
+          if-no-files-found: error
+  publish:
+    needs: [test, package]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.package.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6.0.0
+        with:
+          name: release
+          path: out
+      - name: Publish
+        run: |
+          # Fails if this version was already released, so nothing is ever replaced.
+          gh release create "v$VERSION" out/token-almanac-browser.zip out/token-almanac-desktop.zip out/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "Token Almanac $VERSION" --notes-file out/notes.md

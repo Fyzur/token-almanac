@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Token Almanac",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Estimates the tokens in your Claude and Gemini website chats. Keeps numbers only, never your messages.",
   "homepage_url": "https://fyzurrahman.com",
   "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },
   "action": { "default_popup": "popup.html", "default_title": "Token Almanac" },
   "background": { "service_worker": "background.js" },
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src http://127.0.0.1:4780; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
   "permissions": ["storage", "alarms"],
   "host_permissions": ["http://127.0.0.1:4780/*"],
   "content_scripts": [{ "matches": ["https://claude.ai/*", "https://gemini.google.com/*"], "js": ["content.js"], "run_at": "document_idle" }]

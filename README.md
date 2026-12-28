@@ -14,22 +14,32 @@ Your messages never leave the page, and your numbers never leave your computer.
 | **Counts** | claude.ai and gemini.google.com | Those, plus Claude Code and Gemini CLI |
 | **You need** | Chrome, Edge or Brave on a computer | Node.js 18 or newer |
 
-### Browser version
+### Quick start: browser version
 
-1. Press **Code**, then **Download ZIP**, and unzip it.
+1. Press the green **Code** button, then **Download ZIP**, and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Press **Load unpacked** and choose the `browser-extension` folder.
 4. Refresh any Claude or Gemini tab you already have open.
 
-### Desktop version
+[Full instructions, updating and fixes](browser-extension)
 
-Follow the short steps in [desktop-app](desktop-app).
+### Quick start: desktop version
+
+1. Install [Node.js](https://nodejs.org), then press **Code** and **Download ZIP**, and unzip it.
+2. Open the `desktop-app` folder. On Windows, double-click `start-windows.bat`. On Mac or Linux, run `node index.js` there in Terminal.
+3. The dashboard opens in your browser.
+
+[Full instructions, website chats and fixes](desktop-app)
 
 ## Good to know
 
 - Website counts are estimates and run low. They come from the text you can see, so attached files, hidden thinking and earlier messages the AI reads again aren't included.
 - It doesn't show your plan's usage limit.
 - It doesn't count phone or desktop apps, or Google's Antigravity.
+
+## Questions, problems and ideas
+
+[Open a ticket](https://github.com/Fyzur/token-almanac/issues/new/choose). I'm the only one who changes the code here, so pull requests are turned off. [How to report](CONTRIBUTING.md)
 
 ## Privacy, security and license
 

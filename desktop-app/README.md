@@ -1,61 +1,89 @@
 # Token Almanac for your desktop
 
-This version also counts Claude Code and Gemini CLI. If you only use the Claude and Gemini websites, the [browser version](../browser-extension) is easier.
+Finds the token counts that Claude Code and Gemini CLI already keep on your computer, and shows them on a retro dashboard. It can count website chats too.
 
-See how many tokens you use in Claude and Gemini. Start it and it finds everything by itself.
+Only use the Claude and Gemini websites? The [browser version](../browser-extension) is easier.
 
-No sign-in, no API key, no exporting. Nothing leaves your computer.
+![The dashboard with made-up numbers](docs/dashboard.png)
 
-![The dashboard, with made-up numbers](docs/dashboard.png)
+## Before you start
+
+You need Node.js 18 or newer, which is free. Get it from [nodejs.org](https://nodejs.org) and install it with the normal settings. To check that you have it, open Terminal (or Command Prompt on Windows) and type `node -v`.
 
 ## Start it
 
-You need [Node.js](https://nodejs.org) 18 or newer.
+First, on the [main page](https://github.com/Fyzur/token-almanac), press the green **Code** button, then **Download ZIP**, and unzip it.
 
-1. On the [main page](https://github.com/Fyzur/token-almanac), press **Code**, then **Download ZIP**. Unzip it and open the `desktop-app` folder.
-2. Windows: double-click `start-windows.bat`. Mac or Linux: open Terminal in the folder and run `node index.js`. On a Mac, `start-mac.command` also works with a double-click if the system allows it.
+**Windows**
 
-The dashboard opens in your browser and updates while you work. To look around first with made-up numbers, run `node index.js --demo`.
+1. Open the unzipped folder, then `desktop-app`.
+2. Double-click `start-windows.bat`.
+3. If Windows shows a warning because the file came from the internet, press **More info**, then **Run anyway**, or just **Run**.
 
-If Windows or macOS warns about a file downloaded from the internet, you can run `node index.js` in this folder instead.
+**Mac**
+
+1. Open Terminal.
+2. Type `cd ` with a space after it, drag the `desktop-app` folder into the window, and press Return.
+3. Type `node index.js` and press Return.
+
+**Linux**
+
+1. Open a terminal in the `desktop-app` folder.
+2. Run `node index.js`.
+
+The dashboard opens in your browser. If it doesn't, go to http://127.0.0.1:4780.
+
+Leave the black window open while you look at the dashboard. To stop, close it or press Ctrl+C. You don't need to keep it running all day: next time you start it, it catches up.
 
 ## Count website chats too
 
-The browser extension covers claude.ai and gemini.google.com. It works in Chrome, Edge and Brave, with or without the app.
+This version comes with its own small extension that sends website counts to the dashboard.
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Press **Load unpacked** and choose the `extension` folder inside `desktop-app`.
-3. Reload any Claude or Gemini tabs you have open.
+1. Open `chrome://extensions` in Chrome (`edge://extensions` in Edge, `brave://extensions` in Brave).
+2. Turn on **Developer mode**.
+3. Press **Load unpacked** and choose the `extension` folder **inside `desktop-app`**.
+4. Refresh any Claude or Gemini tabs you have open.
 
-![The extension, with test numbers](docs/extension.png)
+If the app isn't running, the extension keeps the counts and hands them over next time.
 
-## What gets counted
+![The extension with test numbers](docs/extension.png)
 
-| Where you use it | How it's counted |
+## Other ways to start it
+
+| Command | What it does |
 |---|---|
-| Claude Code | Token counts it records in `~/.claude/projects` |
-| Gemini CLI | Token counts it records in `~/.gemini/tmp` |
-| claude.ai and gemini.google.com | An estimate from the message you send and the reply you see |
+| `node index.js` | Start and open the dashboard |
+| `node index.js --demo` | Look around with made-up numbers |
+| `node index.js --no-open` | Start without opening the browser |
+| `node index.js --help` | Show these options |
 
-Good to know:
+## Update it
 
-- **Website counts are low.** The page doesn't show attached files, earlier messages sent again, hidden thinking or system instructions, so they can't be counted. Counting starts when you install the extension, and pressing Retry isn't counted.
-- **Claude Code can under-record** new input and output in its own files ([reported here](https://github.com/anthropics/claude-code/issues/28197)).
-- **Not covered yet:** phone and desktop apps, Google's Antigravity, and API calls from your own code. Google moved free, Pro and Ultra users from Gemini CLI to Antigravity in June 2026, and Antigravity doesn't keep readable token counts in its files.
-- **Worth at API prices** is what the coding tools' tokens would cost through the API. If you pay for a plan, it isn't a bill. Prices are in `lib/prices.js` with the date they were checked.
+1. Stop the app, download the ZIP again and unzip it.
+2. Copy the new `desktop-app` folder over the old one. Your history is stored somewhere else, so it's safe.
+3. If you use the extension, press its round arrow on the extensions page, then refresh your Claude and Gemini tabs.
+
+## Remove it
+
+Delete the folder you unzipped, remove the extension, and delete the `.token-almanac` folder in your home folder. That last one holds your history.
+
+## If something isn't right
+
+| Problem | Try this |
+|---|---|
+| "Token Almanac needs Node.js" | Install it from [nodejs.org](https://nodejs.org), then start again |
+| "Another program is using port 4780" | Close the other program, or restart your computer |
+| "Nothing to count yet" | Use Claude Code, Gemini CLI or the websites first. The page fills in by itself |
+| The dashboard says it has stopped | The black window was closed. Start it again |
+| Claude Code numbers look low | Claude Code can under-record new input and output in its own files ([details](https://github.com/anthropics/claude-code/issues/28197)) |
+| Something else | [Open a ticket](https://github.com/Fyzur/token-almanac/issues/new/choose) |
+
+## Good to know
+
+- **Website counts are estimates and run low.** Attached files, hidden thinking and earlier messages sent again aren't included.
+- **Not covered:** phone and desktop chat apps, Google's Antigravity, and API calls from your own code.
+- **Worth at API prices** is what the coding tools' tokens would cost through the API. If you pay for a plan, it isn't a bill. Prices and the date they were checked are in `lib/prices.js`.
 - Claude Code deletes old sessions, after 30 days by default. Token Almanac keeps the counts, so open it at least once a month.
+- It saves only the time, tool, model, project folder name and token counts. Never your messages. It makes no connections to the internet.
 
-## Privacy and security
-
-- It saves only the time, tool, model, project folder name and token counts, in `~/.token-almanac/history.json`. Never your messages.
-- It makes no connections to the internet and has no dependencies to trust.
-- The dashboard listens on `127.0.0.1` only, refuses other host names, and accepts counts only from browser extensions, not web pages.
-- The extension reads message text in the page to measure its length, then passes on two numbers. It can't read other sites.
-
-To remove everything, delete this folder, the extension and `~/.token-almanac`.
-
-## Help out
-
-Run the tests with `npm test`. If a website changes and its chats stop being counted, the lines to fix are at the top of `extension/content.js`. To add another tool, start in `lib/scan.js`.
-
-Made by [Fyzur Rahman](https://fyzurrahman.com). [MIT license](../LICENSE). Not affiliated with Anthropic or Google.
+Made by [Fyzur Rahman](https://fyzurrahman.com). [Privacy policy](../PRIVACY.md). [MIT license](../LICENSE). Not affiliated with Anthropic or Google.

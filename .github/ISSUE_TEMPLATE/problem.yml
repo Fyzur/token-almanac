@@ -1,0 +1,36 @@
+name: Report a problem
+description: Something isn't working or a number looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Tickets are public. Please leave out your messages, passwords and anything private."
+  - type: dropdown
+    id: version
+    attributes:
+      label: Which version are you using?
+      options: [Browser version, Desktop version, Both]
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options: [claude.ai, gemini.google.com, Claude Code, Gemini CLI, The dashboard, Installing it]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can I see it happen?
+      placeholder: "1. Open...\n2. Click..."
+  - type: input
+    id: computer
+    attributes:
+      label: Your computer and browser
+      placeholder: Windows 11, Chrome
+    validations: { required: true }

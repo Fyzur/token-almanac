@@ -1,0 +1,13 @@
+name: Share an idea
+description: Something you'd like Token Almanac to do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like it to do?
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes:
+      label: How would it help you?

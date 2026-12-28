@@ -4,7 +4,7 @@ See how much you use Claude and Gemini, by hour and by day, on a retro desktop.
 
 Your messages never leave the page, and your numbers never leave your computer.
 
-![Token Almanac with made-up numbers](store/screenshot-1.png)
+![The browser version with made-up numbers](store/screenshot-1.png)
 
 ## Pick your version
 
@@ -42,6 +42,27 @@ curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh
 If Node.js is missing, it helps you get it. Run the same command again to update.
 
 [Full instructions, website chats and fixes](desktop-app)
+
+## Screenshots
+
+All of these use made-up numbers.
+
+### Browser version
+
+The full dashboard: when you use AI, day by day, who wrote what, and your busiest days of the week.
+
+![The full browser dashboard](docs/browser-dashboard.png)
+
+<table>
+<tr><th>Click the icon for today's numbers</th><th>The welcome page after you add it</th></tr>
+<tr><td valign="top"><img src="docs/browser-popup.png" width="270" alt="The popup, showing today's tokens for Claude and Gemini"></td><td valign="top"><img src="docs/browser-welcome.png" alt="The welcome page, connected to Claude and Gemini"></td></tr>
+</table>
+
+### Desktop version
+
+The same look, plus models, projects, kinds of tokens and what they'd cost at API prices.
+
+![The full desktop dashboard](desktop-app/docs/dashboard-full.png)
 
 ## Good to know
 

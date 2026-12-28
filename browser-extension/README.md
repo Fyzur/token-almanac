@@ -30,7 +30,11 @@ Works in Chrome, Edge and Brave on Windows, Mac, Linux and Chromebook. It doesn'
 - **Change what you see:** use the bar at the bottom to pick Today, 7 days, 30 days or All time, and Claude, Gemini or both.
 - **See one hour or day:** point at the dial or a bar.
 
-<img src="../docs/browser-popup.png" width="310" alt="The popup with test numbers">
+<img src="../docs/browser-popup.png" width="310" alt="The popup with made-up numbers">
+
+Everything on the dashboard, with made-up numbers:
+
+![The full dashboard](../docs/browser-dashboard.png)
 
 ## Update it
 

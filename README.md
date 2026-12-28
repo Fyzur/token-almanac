@@ -1,29 +1,48 @@
 # Token Almanac
 
-See how much you use Claude and Gemini, by hour and by day, on a retro desktop.
+**See how much you really use AI.** Token Almanac counts your Claude and Gemini use and shows it on a retro desktop: how much, what time of day, and which AI you lean on.
 
-Your messages never leave the page, and your numbers never leave your computer.
+It's free, it needs no account, and everything stays on your computer.
 
 ![The browser version with made-up numbers](store/screenshot-1.png)
 
+**Jump to:** [How it works](#how-it-works) · [Pick your version](#pick-your-version) · [Install](#install) · [Screenshots](#screenshots) · [Questions people ask](#questions-people-ask) · [Privacy](#privacy-security-and-license)
+
+## How it works
+
+![You chat, it measures the length, and your dashboard shows your habits. All on your own computer.](docs/how-it-works.png)
+
+**What's a token?** AI reads and writes in small pieces called tokens. A short word is usually one token, and a long word can be a few. As a rough guide, 100 tokens is about 75 English words. The more tokens you use, the more you're asking the AI to do.
+
 ## Pick your version
+
+**Not sure? Choose the browser version.**
 
 | | [Browser version](browser-extension) | [Desktop version](desktop-app) |
 |---|---|---|
-| **Best for** | Anyone who chats on the websites | People who use Claude Code or Gemini CLI |
-| **Counts** | claude.ai and gemini.google.com | Those, plus Claude Code and Gemini CLI |
-| **You need** | Chrome, Edge or Brave on a computer | Node.js 18 or newer |
+| **Best for** | Anyone who chats on the Claude or Gemini websites | People who use Claude Code or Gemini CLI, which are coding tools |
+| **What it is** | A small add-on for your browser | A small app that opens in your browser |
+| **Counts** | claude.ai and gemini.google.com | Claude Code and Gemini CLI, plus the websites if you add its extension |
+| **Starts counting** | From the moment you add it | Includes past coding sessions still on your computer |
+| **You need** | Chrome, Edge or Brave on a computer | Windows, Mac or Linux, and the free Node.js |
 
-### Quick start: browser version
+You only need one of them.
+
+## Install
+
+### Browser version
+
+Takes about two minutes.
 
 1. Press the green **Code** button, then **Download ZIP**, and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
+2. Type `chrome://extensions` in the address bar and turn on **Developer mode**, at the top right. This is Chrome's normal way to add an extension that isn't from its store.
 3. Press **Load unpacked** and choose the `browser-extension` folder.
 4. Refresh any Claude or Gemini tab you already have open.
+5. Send a message. About 5 seconds after the reply ends, your numbers appear.
 
 [Full instructions, updating and fixes](browser-extension)
 
-### Quick start: desktop version
+### Desktop version
 
 One command installs it, adds an icon and opens the dashboard.
 
@@ -64,11 +83,34 @@ The same look, plus models, projects, kinds of tokens and what they'd cost at AP
 
 ![The full desktop dashboard](desktop-app/docs/dashboard-full.png)
 
-## Good to know
+## Questions people ask
 
-- Website counts are estimates and run low. They come from the text you can see, so attached files, hidden thinking and earlier messages the AI reads again aren't included.
-- It doesn't show your plan's usage limit.
-- It doesn't count phone or desktop apps, or Google's Antigravity.
+**Can anyone see my chats?**
+No. The extension looks at a message only to measure how long it is, then forgets the words. It saves numbers, never text. There's no server, so even I can't see your numbers.
+
+**Then why does Chrome say it can read my data on those sites?**
+It has to look at a reply to measure it, so Chrome shows that message. It can only do this on claude.ai and gemini.google.com. All the code is here, so anyone can check.
+
+**Are the numbers exact?**
+Website numbers are estimates and run low. They come from the text you can see, so attached files, hidden thinking and earlier messages the AI reads again aren't included. The desktop version uses the counts that Claude Code and Gemini CLI record themselves, though Claude Code can under-record some of them.
+
+**Does it show how much of my plan I have left?**
+No. For that, look in the settings of Claude or Gemini.
+
+**Is the dollar amount a bill?**
+No. The desktop version shows what the coding tools' tokens would cost at API prices, out of interest. If you pay for a plan, you aren't charged this.
+
+**Why don't my old chats show up?**
+The browser version can only count chats that happen after you add it.
+
+**Does it work on my phone?**
+No, only on a computer. It also doesn't count the Claude and Gemini phone or desktop apps, or Google's Antigravity.
+
+**Does it cost anything?**
+No. It's free, with no ads.
+
+**It isn't counting. What do I do?**
+Refresh the Claude or Gemini tab and send a new message. If that doesn't help, see the fixes for the [browser version](browser-extension#if-something-isnt-right) or the [desktop version](desktop-app#if-something-isnt-right).
 
 ## Questions, problems and ideas
 

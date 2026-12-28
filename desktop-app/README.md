@@ -6,11 +6,29 @@ Only use the Claude and Gemini websites? The [browser version](../browser-extens
 
 ![The dashboard with made-up numbers](docs/dashboard.png)
 
-## Before you start
+## Install it with one command
 
-You need Node.js 18 or newer, which is free. Get it from [nodejs.org](https://nodejs.org) and install it with the normal settings. To check that you have it, open Terminal (or Command Prompt on Windows) and type `node -v`.
+**Windows:** press Start, type `PowerShell`, open it, paste this and press Enter:
 
-## Start it
+```powershell
+irm https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.ps1 | iex
+```
+
+**Mac or Linux:** open Terminal, paste this and press Enter:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh | sh
+```
+
+That puts Token Almanac in a `TokenAlmanac` folder in your home folder, adds an icon and opens the dashboard. On Windows and Mac, the icon is on your desktop. On Linux, it's in your apps menu. Next time, just open the icon.
+
+It doesn't need administrator rights. If you don't have Node.js 18 or newer, it helps you get it. You can read exactly what it does first: [install.ps1](../install.ps1) for Windows, [install.sh](../install.sh) for Mac and Linux.
+
+Your browser doesn't let a command add an extension, so to count website chats too, follow [these short steps](#count-website-chats-too).
+
+## Or set it up by hand
+
+You need Node.js 18 or newer, which is free. Get it from [nodejs.org](https://nodejs.org) and install it with the normal settings.
 
 First, on the [main page](https://github.com/Fyzur/token-almanac), press the green **Code** button, then **Download ZIP**, and unzip it.
 
@@ -41,7 +59,7 @@ This version comes with its own small extension that sends website counts to the
 
 1. Open `chrome://extensions` in Chrome (`edge://extensions` in Edge, `brave://extensions` in Brave).
 2. Turn on **Developer mode**.
-3. Press **Load unpacked** and choose the `extension` folder **inside `desktop-app`**.
+3. Press **Load unpacked** and choose the `extension` folder **inside `desktop-app`**. If you used the one command, it's in `TokenAlmanac`, then `desktop-app`, in your home folder.
 4. Refresh any Claude or Gemini tabs you have open.
 
 If the app isn't running, the extension keeps the counts and hands them over next time.
@@ -59,13 +77,15 @@ If the app isn't running, the extension keeps the counts and hands them over nex
 
 ## Update it
 
+If you used the one command, stop the app and run the same command again. If you set it up by hand:
+
 1. Stop the app, download the ZIP again and unzip it.
 2. Copy the new `desktop-app` folder over the old one. Your history is stored somewhere else, so it's safe.
 3. If you use the extension, press its round arrow on the extensions page, then refresh your Claude and Gemini tabs.
 
 ## Remove it
 
-Delete the folder you unzipped, remove the extension, and delete the `.token-almanac` folder in your home folder. That last one holds your history.
+Delete the `TokenAlmanac` folder (or the folder you unzipped) and the icon, remove the extension, and delete the `.token-almanac` folder in your home folder. That last one holds your history.
 
 ## If something isn't right
 

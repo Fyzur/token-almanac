@@ -27,3 +27,56 @@ jobs:
           sleep 4
           curl -sf http://127.0.0.1:4780/ | grep -q "Token Almanac"
           curl -sf http://127.0.0.1:4780/api/usage | grep -q '"rows"'
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      TOKEN_ALMANAC_NO_START: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pack the files the way GitHub does
+        shell: bash
+        run: |
+          git archive --format=zip --prefix=token-almanac-main/ -o package.zip HEAD
+          git archive --format=tar.gz --prefix=token-almanac-main/ -o package.tgz HEAD
+      - name: Install on Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $env:TOKEN_ALMANAC_ARCHIVE = "$PWD\package.zip"
+          Get-Content install.ps1 -Raw | Invoke-Expression
+          Get-Content install.ps1 -Raw | Invoke-Expression
+          $lnk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Token Almanac.lnk'
+          $to = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).TargetPath
+          if (-not (Test-Path $to)) { throw "The icon points nowhere: $to" }
+          if (Test-Path "$env:USERPROFILE\TokenAlmanac\desktop-app\desktop-app") { throw 'Updating nested the folder' }
+      - name: Install on PowerShell 7
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:TOKEN_ALMANAC_ARCHIVE = "$PWD\package.zip"
+          Get-Content install.ps1 -Raw | Invoke-Expression
+      - name: Open it with the desktop icon
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Token Almanac.lnk')
+          Start-Sleep 8
+          if ((Invoke-WebRequest http://127.0.0.1:4780/ -UseBasicParsing).Content -notmatch 'Token Almanac') { throw 'It did not start' }
+      - name: Install on Mac or Linux
+        if: runner.os != 'Windows'
+        run: |
+          export TOKEN_ALMANAC_ARCHIVE="$PWD/package.tgz"
+          cat install.sh | sh
+          cat install.sh | sh
+          test ! -e "$HOME/TokenAlmanac/desktop-app/desktop-app"
+          if [ "$RUNNER_OS" = macOS ]; then "$HOME/Desktop/Token Almanac.command" & else node "$HOME/TokenAlmanac/desktop-app/index.js" --no-open & fi
+          sleep 6
+          curl -sf http://127.0.0.1:4780/ | grep -q "Token Almanac"

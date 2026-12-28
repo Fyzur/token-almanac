@@ -25,9 +25,21 @@ Your messages never leave the page, and your numbers never leave your computer.
 
 ### Quick start: desktop version
 
-1. Install [Node.js](https://nodejs.org), then press **Code** and **Download ZIP**, and unzip it.
-2. Open the `desktop-app` folder. On Windows, double-click `start-windows.bat`. On Mac or Linux, run `node index.js` there in Terminal.
-3. The dashboard opens in your browser.
+One command installs it, adds an icon and opens the dashboard.
+
+**Windows:** press Start, type `PowerShell`, open it, paste this and press Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.ps1 | iex
+```
+
+**Mac or Linux:** open Terminal, paste this and press Enter:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh | sh
+```
+
+If Node.js is missing, it helps you get it. Run the same command again to update.
 
 [Full instructions, website chats and fixes](desktop-app)
 

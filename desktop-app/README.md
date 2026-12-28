@@ -28,6 +28,8 @@ Your browser doesn't let a command add an extension, so to count website chats t
 
 ## Or set it up by hand
 
+On a Mac, the one command above is easier.
+
 You need Node.js 18 or newer, which is free. Get it from [nodejs.org](https://nodejs.org) and install it with the normal settings.
 
 First, [**download the desktop version**](https://github.com/Fyzur/token-almanac/releases/latest/download/token-almanac-desktop.zip) and unzip it.
@@ -43,6 +45,8 @@ First, [**download the desktop version**](https://github.com/Fyzur/token-almanac
 1. Open Terminal.
 2. Type `cd ` with a space after it, drag the `desktop-app` folder into the window, and press Return.
 3. Type `node index.js` and press Return.
+
+Start it from Terminal like this, not by double-clicking a file. Got a warning? See [below](#if-your-mac-says-apple-could-not-verify-it).
 
 **Linux**
 
@@ -91,6 +95,8 @@ Delete the `TokenAlmanac` folder (or the folder you unzipped) and the icon, remo
 
 | Problem | Try this |
 |---|---|
+| "Apple could not verify" on a Mac | [Use the one command instead](#if-your-mac-says-apple-could-not-verify-it) |
+| A blue or gray warning on Windows | Press **More info**, then **Run anyway**, or just **Run** |
 | "Token Almanac needs Node.js" | Install it from [nodejs.org](https://nodejs.org), then start again |
 | "Another program is using port 4780" | Close the other program, or restart your computer |
 | "Nothing to count yet" | Use Claude Code, Gemini CLI or the websites first. The page fills in by itself |
@@ -98,6 +104,20 @@ Delete the `TokenAlmanac` folder (or the folder you unzipped) and the icon, remo
 | The dashboard says it has stopped | The black window was closed. Start it again |
 | Claude Code numbers look low | Claude Code can under-record new input and output in its own files ([details](https://github.com/anthropics/claude-code/issues/28197)) |
 | Something else | [Open a ticket](https://github.com/Fyzur/token-almanac/issues/new/choose) |
+
+## If your Mac says Apple could not verify it
+
+You'll see this if you download version 1.0.3 and double-click `start-mac.command`. Macs say it about any downloaded file whose maker isn't registered with Apple. It doesn't mean something bad was found.
+
+**The fix:** close the warning, open Terminal, paste this and press Return.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh | sh
+```
+
+From then on, open the **Token Almanac** icon on your desktop. You can delete the folder you downloaded. Your history is kept somewhere else.
+
+**On a work or school Mac,** the people who manage it may block this too. Ask them, or use your own computer.
 
 ## Good to know
 

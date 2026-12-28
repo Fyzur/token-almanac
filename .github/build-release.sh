@@ -25,6 +25,8 @@ Not sure which one? Choose the browser version.
 | **token-almanac-browser.zip** | Chatting on the Claude and Gemini websites, in Chrome, Edge or Brave |
 | **token-almanac-desktop.zip** | Claude Code and Gemini CLI, on Windows, Mac or Linux. Needs the free Node.js |
 
+**On a Mac?** Skip the download and use the [one command](https://github.com/Fyzur/token-almanac/tree/main/desktop-app#install-it-with-one-command). It avoids the "Apple could not verify" warning.
+
 Unzip it, then follow the [browser steps](https://github.com/Fyzur/token-almanac/tree/main/browser-extension#readme) or the [desktop steps](https://github.com/Fyzur/token-almanac/tree/main/desktop-app#readme). The two "Source code" files are the whole project, and most people don't need them.
 
 ## What's new

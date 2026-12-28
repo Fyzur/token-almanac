@@ -1,0 +1,19 @@
+Token Almanac on a Mac
+
+The easy way: open Terminal, paste this line and press Return.
+
+curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh | sh
+
+It installs Token Almanac, puts an icon on your desktop and opens the
+dashboard. You can delete this downloaded folder afterwards.
+
+Rather use this folder? You need Node.js 18 or newer from https://nodejs.org
+1. Open Terminal.
+2. Type cd and a space, drag the desktop-app folder into the window,
+   and press Return.
+3. Type node index.js and press Return.
+
+Did your Mac say Apple could not verify a file called start-mac.command?
+That file came with version 1.0.3 and is gone now. Use the line above instead.
+
+Help: https://github.com/Fyzur/token-almanac/tree/main/desktop-app#readme

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Token Almanac",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "See how much you use Claude and Gemini, by hour and by day. Everything stays in your browser.",
   "homepage_url": "https://fyzurrahman.com",
   "icons": { "16": "icon16.png", "48": "icon48.png", "128": "icon128.png" },

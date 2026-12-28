@@ -39,6 +39,7 @@ main() {
   [ -f "$temp/files/desktop-app/index.js" ] || { echo "The download is not complete. Please try again."; return 1; }
   mkdir -p "$app"
   cp -R "$temp/files/desktop-app/." "$app/"
+  rm -f "$app/start-mac.command" # came with 1.0.3, and Macs block it
   cp "$temp/files/LICENSE" "$temp/files/PRIVACY.md" "$temp/files/THIRD_PARTY_NOTICES.md" "$target/"
 
   if [ "$system" = Darwin ]; then

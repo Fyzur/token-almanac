@@ -60,7 +60,9 @@ curl -fsSL https://raw.githubusercontent.com/Fyzur/token-almanac/main/install.sh
 
 If Node.js is missing, it helps you get it. Run the same command again to update.
 
-Rather not use a command? Download `token-almanac-desktop.zip` from the [latest release](https://github.com/Fyzur/token-almanac/releases/latest).
+**On a Mac, use the command.** It avoids the "Apple could not verify" warning that Macs show for files downloaded in a browser.
+
+On Windows or Linux and rather not use a command? Download `token-almanac-desktop.zip` from the [latest release](https://github.com/Fyzur/token-almanac/releases/latest) and follow the [steps by hand](desktop-app#or-set-it-up-by-hand).
 
 [Full instructions, website chats and fixes](desktop-app)
 
@@ -110,6 +112,12 @@ No, only on a computer. It also doesn't count the Claude and Gemini phone or des
 
 **Does it cost anything?**
 No. It's free, with no ads.
+
+**My Mac says "Apple could not verify" it. What do I do?**
+Close the warning and use the [one command for Mac](#desktop-version) instead. Macs say this about any downloaded file whose maker isn't registered with Apple, which costs money every year. It doesn't mean something bad was found. [More help](desktop-app#if-your-mac-says-apple-could-not-verify-it)
+
+**Windows shows a warning. What do I do?**
+This can happen if you download the ZIP instead of using the command. Press **More info**, then **Run anyway**, or just **Run**.
 
 **It isn't counting. What do I do?**
 Refresh the Claude or Gemini tab and send a new message. If that doesn't help, see the fixes for the [browser version](browser-extension#if-something-isnt-right) or the [desktop version](desktop-app#if-something-isnt-right).

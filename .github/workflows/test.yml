@@ -71,6 +71,14 @@ jobs:
           Start-Process (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Token Almanac.lnk')
           Start-Sleep 8
           if ((Invoke-WebRequest http://127.0.0.1:4780/ -UseBasicParsing).Content -notmatch 'Token Almanac') { throw 'It did not start' }
+      - name: A real download on a Mac isn't flagged, so there's no warning
+        if: runner.os == 'macOS'
+        run: |
+          env -u TOKEN_ALMANAC_ARCHIVE sh install.sh
+          test -x "$HOME/Desktop/Token Almanac.command"
+          flags=$(xattr -lr "$HOME/TokenAlmanac" "$HOME/Desktop/Token Almanac.command")
+          echo "Flags found: ${flags:-none}"
+          case "$flags" in *com.apple.quarantine*) exit 1 ;; esac
       - name: Install on Mac or Linux
         if: runner.os != 'Windows'
         run: |
@@ -78,6 +86,7 @@ jobs:
           cat install.sh | sh
           cat install.sh | sh
           test ! -e "$HOME/TokenAlmanac/desktop-app/desktop-app"
+          test ! -e "$HOME/TokenAlmanac/desktop-app/start-mac.command"
           if [ "$RUNNER_OS" = macOS ]; then "$HOME/Desktop/Token Almanac.command" & else node "$HOME/TokenAlmanac/desktop-app/index.js" --no-open & fi
           sleep 6
           curl -sf http://127.0.0.1:4780/ | grep -q "Token Almanac"

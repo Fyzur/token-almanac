@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Almanac</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="desk">
+  <p id="note" class="note" hidden></p>
+  <section id="empty" class="win w12" hidden>
+    <div class="bar"><h1>Token Almanac</h1></div>
+    <div class="body hello"><h2>Nothing to count yet.</h2>
+    <p>Leave this open and use Claude or Gemini as you normally do. Your day will start filling in here by itself.</p></div>
+  </section>
+  <section class="win w6 stretch data" hidden>
+    <div class="bar"><h1>Token Almanac</h1><button class="fold"></button></div>
+    <div class="body hello">
+      <h2 id="finding"></h2>
+      <p id="delta"></p>
+      <div id="split" class="split"></div>
+      <dl id="figures"></dl>
+    </div>
+  </section>
+  <section class="win w6 stretch data" hidden>
+    <div class="bar"><h2>Hour by hour</h2><button class="fold"></button></div>
+    <div class="body gold">
+      <div class="crt">
+        <div class="case">
+          <div class="tube"><div class="dial" id="dial">
+            <div class="mid" id="mid"><span id="midlabel"></span><strong id="total"></strong><span id="midsub"></span></div>
+          </div></div>
+          <div class="slot"></div>
+        </div>
+        <div class="foot"></div><div class="base"></div>
+      </div>
+    </div>
+  </section>
+  <section class="win w12 data" hidden>
+    <div class="bar"><h2 id="charttitle"></h2><button class="fold"></button></div>
+    <div class="body">
+      <p class="key"><i class="claude"></i>Claude<i class="gemini"></i>Gemini</p>
+      <div id="chart"></div>
+      <details><summary>Show as a table</summary><div class="scroll"><table id="table"></table></div></details>
+    </div>
+  </section>
+  <section class="win w4 stretch data" hidden><div class="bar"><h2>Models</h2><button class="fold"></button></div><div class="body" id="models"></div></section>
+  <section class="win w4 stretch data" hidden><div class="bar"><h2>Projects</h2><button class="fold"></button></div><div class="body" id="projects"></div></section>
+  <section class="win w4 stretch data" hidden><div class="bar"><h2>Kinds of tokens</h2><button class="fold"></button></div><div class="body" id="kinds"></div></section>
+  <section class="win w12">
+    <div class="bar"><h2>Where the numbers come from</h2><button class="fold"></button></div>
+    <div class="body"><ul id="sources" class="files"></ul><p id="foot"></p>
+      <p class="made">Made by Fyzur Rahman. More tools, guides and cheat sheets at <a href="https://fyzurrahman.com" target="_blank" rel="noopener">fyzurrahman.com</a>.</p></div>
+  </section>
+</main>
+<div class="taskbar">
+  <div class="group" id="range" role="group" aria-label="Time range">
+    <button data-v="1">Today</button><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="0">All time</button>
+  </div>
+  <div class="group" id="who" role="group" aria-label="Show">
+    <button data-v="all">Both</button><button data-v="claude">Claude</button><button data-v="gemini">Gemini</button>
+  </div>
+  <a class="sig" href="https://fyzurrahman.com" target="_blank" rel="noopener">Made by Fyzur Rahman</a>
+  <div class="clock" id="clock"></div>
+</div>
+<div id="tip" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

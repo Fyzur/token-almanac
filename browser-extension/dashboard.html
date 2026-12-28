@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Almanac</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="desk">
+  <p id="note" class="note" hidden></p>
+  <section id="empty" class="win w12" hidden>
+    <div class="bar"><h1>Token Almanac</h1></div>
+    <div class="body hello">
+      <h2>You're all set.</h2>
+      <p>Chat with Claude or Gemini in this browser like you always do. This page fills in by itself.</p>
+      <p>Already have one open? Refresh that tab once so counting can start.</p>
+      <div class="go"><a class="btn main" href="https://claude.ai/" target="_blank" rel="noopener">Open Claude</a><a class="btn main" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a><a class="btn" href="#example">See an example</a></div>
+    </div>
+  </section>
+  <section class="win w6 stretch data" hidden>
+    <div class="bar"><h1>Token Almanac</h1><button class="fold"></button></div>
+    <div class="body hello">
+      <h2 id="finding"></h2>
+      <p id="delta"></p>
+      <div id="split" class="split"></div>
+      <dl id="figures"></dl>
+    </div>
+  </section>
+  <section class="win w6 stretch data" hidden>
+    <div class="bar"><h2>Hour by hour</h2><button class="fold"></button></div>
+    <div class="body gold">
+      <div class="crt">
+        <div class="case">
+          <div class="tube"><div class="dial" id="dial">
+            <div class="mid" id="mid"><span id="midlabel"></span><strong id="total"></strong><span id="midsub"></span></div>
+          </div></div>
+          <div class="slot"></div>
+        </div>
+        <div class="foot"></div><div class="base"></div>
+      </div>
+    </div>
+  </section>
+  <section class="win w12 data" hidden>
+    <div class="bar"><h2 id="charttitle"></h2><button class="fold"></button></div>
+    <div class="body">
+      <p class="key"><i class="claude"></i>Claude<i class="gemini"></i>Gemini</p>
+      <div id="chart"></div>
+      <details><summary>Show as a table</summary><div class="scroll"><table id="table"></table></div></details>
+    </div>
+  </section>
+  <section class="win w4 stretch data" hidden><div class="bar"><h2>Who wrote what</h2><button class="fold"></button></div><div class="body" id="written"></div></section>
+  <section class="win w4 stretch data" hidden><div class="bar"><h2>Days of the week</h2><button class="fold"></button></div><div class="body" id="week"></div></section>
+  <section class="win w4 stretch"><div class="bar"><h2>What is a token?</h2><button class="fold"></button></div><div class="body plain">
+    <p>AI reads and writes in small pieces called tokens. A short word is usually one token. A long word can be a few.</p>
+    <p>As a rough guide, 100 tokens is about 75 English words.</p>
+  </div></section>
+  <section class="win w12">
+    <div class="bar"><h2>Good to know</h2><button class="fold"></button></div>
+    <div class="body plain">
+      <p><b>These are estimates, and they run low.</b> They come from the text you can see. Files you attach, the AI's hidden thinking and earlier messages it reads again aren't included.</p>
+      <p><b>Only this browser counts.</b> Chats on your phone, in desktop apps or in another browser won't show here. This also isn't your plan's usage limit.</p>
+      <p><b>Your messages stay yours.</b> Only the numbers are saved, only in this browser. Nothing is sent anywhere.</p>
+      <div class="go"><button class="btn" id="erase">Erase my numbers</button><span id="erased" role="status"></span></div>
+      <p class="small">Not affiliated with Anthropic or Google.</p>
+      <p class="made">Made by Fyzur Rahman. More tools, guides and cheat sheets at <a href="https://fyzurrahman.com" target="_blank" rel="noopener">fyzurrahman.com</a>.</p>
+    </div>
+  </section>
+</main>
+<div class="taskbar">
+  <div class="group" id="range" role="group" aria-label="Time range">
+    <button data-v="1">Today</button><button data-v="7">7 days</button><button data-v="30">30 days</button><button data-v="0">All time</button>
+  </div>
+  <div class="group" id="who" role="group" aria-label="Show">
+    <button data-v="all">Both</button><button data-v="claude">Claude</button><button data-v="gemini">Gemini</button>
+  </div>
+  <a class="sig" href="https://fyzurrahman.com" target="_blank" rel="noopener">Made by Fyzur Rahman</a>
+  <div class="clock" id="clock"></div>
+</div>
+<div id="tip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

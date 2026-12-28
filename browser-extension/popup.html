@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Token Almanac</title>
+<style>
+@font-face{font-family:Pixel;src:url(fonts/pixel.woff2) format("woff2");font-weight:400 700;unicode-range:U+20-2F,U+3A-41,U+44-46,U+48-7E}
+@font-face{font-family:Pixel;src:url(fonts/pixel-c.woff2) format("woff2");font-weight:400 700;size-adjust:118%;unicode-range:U+42-43,U+47}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;width:310px;padding:4px;background:#d5cfbf;color:#15130e;font:14px/1.5 Verdana,Geneva,"DejaVu Sans",sans-serif}
+p{margin:0}
+.bar{padding:7px 12px;background:#23307a;color:#fff;font:500 19px/1.2 Pixel,Verdana,sans-serif}
+.body{margin-top:4px;padding:16px;background:#fffbea;border:2px solid;border-color:#857f70 #fffdf2 #fffdf2 #857f70}
+.tube{position:relative;padding:14px;background:#131d52;border:4px solid #15130e;border-radius:16px;overflow:hidden}
+.tube::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#0002 3px 4px)}
+.tube svg{display:block;width:176px;height:176px;margin:auto}
+.tube div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#ffe08a;font:500 16px/1.2 Pixel,Verdana,sans-serif}
+.big{color:#fff;font:700 30px/1.3 Verdana,Geneva,"DejaVu Sans",sans-serif;letter-spacing:-.05em}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted #857f70}
+.tube+.row{margin-top:8px}
+.row span:last-child{font-weight:700}
+.row i{display:inline-block;width:14px;height:14px;border:2px solid #15130e;margin-right:9px;vertical-align:-2px}
+#claude i{background:#d2432c}#gemini i{background:#2f6fde}
+a{display:block;text-align:center;background:#f5b82e;color:#15130e;text-decoration:none;border:3px solid;border-color:#fffdf2 #15130e #15130e #fffdf2;padding:9px;margin-top:16px;font:500 20px/1.2 Pixel,Verdana,sans-serif}
+.made{margin-top:12px;font-size:13px;text-align:center}.made a{display:inline;background:none;border:0;padding:0;margin:0;font:inherit;font-weight:700;color:#1c2fb0;text-decoration:underline}
+</style></head><body>
+<div class="bar">Token Almanac</div>
+<div class="body">
+<div class="tube"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke-width="13" transform="rotate(-90 50 50)"><circle cx="50" cy="50" r="42" stroke="#0c133b"/><circle id="arcg" cx="50" cy="50" r="42" stroke="#5a9bf5" pathLength="100" stroke-dasharray="0 100"/><circle id="arcc" cx="50" cy="50" r="42" stroke="#f0644a" pathLength="100" stroke-dasharray="0 100"/></g></svg>
+<div><p class="big" id="total">0</p>tokens today,<br>estimated</div></div>
+<div class="row" id="claude"><span><i></i>Claude</span><span></span></div>
+<div class="row" id="gemini"><span><i></i>Gemini</span><span></span></div>
+<div class="row" id="week"><span>Both, last 7 days</span><span></span></div>
+<a href="dashboard.html" target="_blank">Open my almanac</a>
+<p class="made">Made by <a href="https://fyzurrahman.com" target="_blank" rel="noopener">Fyzur Rahman</a></p>
+</div>
+<script src="popup.js"></script></body></html>

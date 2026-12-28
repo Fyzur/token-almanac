@@ -1,6 +1,6 @@
 {
   "name": "token-almanac",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "See how many tokens you use in Claude and Gemini. Runs on your computer, finds everything by itself, sends nothing anywhere.",
   "bin": { "token-almanac": "index.js" },
   "scripts": { "start": "node index.js", "demo": "node index.js --demo", "test": "node --test" },

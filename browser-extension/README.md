@@ -25,6 +25,7 @@ Works in Chrome, Edge and Brave on Windows, Mac, Linux and Chromebook. It doesn'
 
 - **Chat like you always do.** Each reply is counted a few seconds after it finishes.
 - **See today's count:** click the puzzle piece at the top of your browser, then **Token Almanac**. Press the pin next to it to keep it in view.
+- **The number on the icon** is your total for today.
 - **See everything:** press **Open my almanac**.
 - **Change what you see:** use the bar at the bottom to pick Today, 7 days, 30 days or All time, and Claude, Gemini or both.
 - **See one hour or day:** point at the dial or a bar.
@@ -47,7 +48,7 @@ Open the extensions page and press **Remove** on Token Almanac. This also delete
 | Problem | Try this |
 |---|---|
 | Nothing is being counted | Refresh the Claude or Gemini tab, send a new message, and wait a few seconds after the reply ends |
-| It worked before and stopped | The website may have changed. [Open a ticket](https://github.com/Fyzur/token-almanac/issues/new/choose) and say which site |
+| It worked before and stopped | Update to the newest version first (steps above), because the website may have changed. If that doesn't fix it, [open a ticket](https://github.com/Fyzur/token-almanac/issues/new/choose) and say which site |
 | "Manifest file is missing" | You picked the wrong folder. Choose `browser-extension` itself, not the folder around it |
 | The extension disappeared | The unzipped folder was moved or deleted. Put it back, or load it again |
 | The number looks low | It's an estimate from the text you can see. Attached files, hidden thinking and earlier messages aren't included |

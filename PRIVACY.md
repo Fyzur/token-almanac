@@ -12,7 +12,7 @@ The desktop app also reads the token counts in the session files that Claude Cod
 
 ## What it saves
 
-- **Browser extension:** the hour, which AI it was, the estimated tokens and the number of replies. This stays in your browser.
+- **Browser extension:** the hour, which AI it was, the estimated tokens and the number of replies. It also remembers whether it has connected to each site, and how many messages it could not count. This stays in your browser.
 - **Desktop app:** the time, tool, model, project folder name and token counts. This stays in a folder named `.token-almanac` on your computer.
 
 It never saves your messages, the AI's replies, your name, your email or your passwords.

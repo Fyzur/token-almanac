@@ -235,17 +235,24 @@ function example() {
   return out;
 }
 let lastDay = '', lastData = '';
+$('version').textContent = chrome.runtime.getManifest().version;
 const isExample = () => location.hash === '#example';
 async function refresh() {
-  const { hours = {} } = isExample() ? {} : await chrome.storage.local.get('hours');
-  const now = JSON.stringify(hours) + location.hash;
+  const { hours = {}, seen = {}, missed = {} } = isExample() ? {} : await chrome.storage.local.get(['hours', 'seen', 'missed']);
+  for (const p in NAMES) {
+    $(`see-${p}`).className = seen[p] ? 'on' : '';
+    $(`see-${p}`).textContent = seen[p] ? `Connected to ${NAMES[p]}` : `${NAMES[p]}: open it, or refresh its tab`;
+  }
+  const now = JSON.stringify([hours, missed]) + location.hash;
   if (now === lastData && lastDay === dayKey(new Date())) return;
   lastData = now;
   lastDay = dayKey(new Date());
   data = true;
   rows = isExample() ? example() : Object.entries(hours).map(([k, [i, o, n]]) => ({ h: k.slice(0, 13), provider: k.slice(14), in: i, out: o, n })).sort((a, b) => (a.h < b.h ? -1 : 1));
-  $('note').hidden = !isExample();
-  $('note').replaceChildren('This is an example with made-up numbers.', el('a', { href: '#mine', textContent: 'Show mine' }));
+  const lost = Object.keys(NAMES).filter((p) => missed[p] >= 3).map((p) => NAMES[p]);
+  $('note').hidden = !isExample() && !lost.length;
+  if (isExample()) $('note').replaceChildren('This is an example with made-up numbers.', el('a', { href: '#mine', textContent: 'Show mine' }));
+  else $('note').replaceChildren(`Your last few ${lost.join(' and ')} messages weren't counted. Refresh that tab. If it keeps happening, the website may have changed.`, el('a', { href: 'https://github.com/Fyzur/token-almanac/issues/new/choose', target: '_blank', rel: 'noopener', textContent: 'Tell me about it' }));
   $('erase').parentElement.hidden = isExample() || !rows.length;
   draw();
 }
@@ -264,7 +271,7 @@ $('erase').addEventListener('click', async () => {
   sure = 0;
   $('erase').textContent = 'Erase my numbers';
   $('erased').textContent = '';
-  await chrome.storage.local.clear();
+  await chrome.storage.local.remove(['hours', 'missed']);
 });
 for (const id of ['range', 'who']) {
   $(id).addEventListener('click', (e) => {

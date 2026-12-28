@@ -14,8 +14,9 @@
     <div class="bar"><h1>Token Almanac</h1><a class="by" href="https://fyzurrahman.com" target="_blank" rel="noopener">by Fyzur Rahman</a></div>
     <div class="body hello">
       <h2>You're all set.</h2>
-      <p>Chat with Claude or Gemini in this browser like you always do. This page fills in by itself.</p>
-      <p>Already have one open? Refresh that tab once so counting can start.</p>
+      <p>Send a message to Claude or Gemini. A few seconds after the reply ends, your numbers appear here.</p>
+      <ul class="checks"><li id="see-claude"></li><li id="see-gemini"></li></ul>
+      <p>It starts from zero. Chats from before you added it can't be counted.</p>
       <div class="go"><a class="btn main" href="https://claude.ai/" target="_blank" rel="noopener">Open Claude</a><a class="btn main" href="https://gemini.google.com/" target="_blank" rel="noopener">Open Gemini</a><a class="btn" href="#example">See an example</a></div>
     </div>
   </section>
@@ -63,7 +64,7 @@
       <p><b>Only this browser counts.</b> Chats on your phone, in desktop apps or in another browser won't show here. This also isn't your plan's usage limit.</p>
       <p><b>Your messages stay yours.</b> Only the numbers are saved, only in this browser. Nothing is sent anywhere.</p>
       <div class="go"><button class="btn" id="erase">Erase my numbers</button><span id="erased" role="status"></span></div>
-      <p class="small">Not affiliated with Anthropic or Google.</p>
+      <p class="small">Not affiliated with Anthropic or Google. Version <span id="version"></span>.</p>
     </div>
   </section>
   <section class="win w12">
